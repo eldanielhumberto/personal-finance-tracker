@@ -1,13 +1,15 @@
 # Personal Finance Tracker (PFT)
 
-<div align="center">
+<p align="center">
 
 <img src="./assets/landing-screenshot .png" alt="landing-screenshot" />
 
-</div>
+</p>
 
 <p>PFT is an application that helps you manage your money more effectively, featuring a minimalist, easy-to-use interface.  
 Organize your expenses and income to maintain good financial health.</p>
+
+> **Note:** The current UI/UX design was created with the assistance of AI tools as an initial prototype and is subject to future refinements.
 
 ## Installation & Setup
 
