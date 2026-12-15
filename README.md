@@ -1,46 +1,60 @@
 # Personal Finance Tracker (PFT)
 
-<p align="center">
-  <img src="./assets/landing-screenshot .png" alt="landing-screenshot" width="75%" />
-</p>
+<div align="center">
 
-PFT is an application that helps you manage your money more effectively, featuring a minimalist, easy-to-use interface. 
+<img src="./assets/landing-screenshot .png" alt="landing-screenshot" width="90%" />
+
+</div>
+
+PFT is an application that helps you manage your money more effectively, featuring a minimalist, easy-to-use interface.  
 Organize your expenses and income to maintain good financial health.
+
+---
 
 ## Installation & Setup
 
 1. **Clone the repository:**
-```bash
-$ git clone [https://github.com/eldanielhumberto/personal-finance-tracker.git](https://github.com/eldanielhumberto/personal-finance-tracker.git)
-$ cd personal-finance-tracker
-```
-2. **Install dependencies:**
-```bash
-$ pnpm install 
 
-# Note: you need to have Docker installed, as Supabase is used locally.
-```
+   ```bash
+   $ git clone [https://github.com/eldanielhumberto/personal-finance-tracker.git](https://github.com/eldanielhumberto/personal-finance-tracker.git)
+   $ cd personal-finance-tracker
+   ```
+
+2. **Install dependencies:**
+
+   ```bash
+   $ pnpm install 
+
+   # Note: you need to have Docker installed, as Supabase is used locally.
+   ```
+
 3. **Initialize the database:**
-```bash
-$ pnpm db:start
-```
+
+   ```bash
+   $ pnpm db:start
+   ```
 
 4. **Configure environment variables:**
-```bash
-NEXT_PUBLIC_SUPABASE_URL=supabase_api_project_url
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=authentication_key_publishable
-```
+
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=supabase_api_project_url
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=authentication_key_publishable
+   ```
 
 5. **Run in development mode:**
-```bash
-pnpm dev
-```
+
+   ```bash
+   pnpm dev
+   ```
+
+---
 
 ## Contributing
+
 Contributions are welcome. Please follow these steps:
 
 1. Fork the repository.
-2. Create a feature branch (git checkout -b feat/new-feature).
-3. Commit your changes using clear, descriptive messages (git commit -m "feat: add new feature").
-4. Push to your branch (git push origin feat/new-feature).
+2. Create a feature branch (`git checkout -b feat/new-feature`).
+3. Commit your changes using clear, descriptive messages (`git commit -m "feat: add new feature"`).
+4. Push to your branch (`git push origin feat/new-feature`).
 5. Open a Pull Request describing the changes and why they are needed.
