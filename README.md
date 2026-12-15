@@ -2,14 +2,12 @@
 
 <div align="center">
 
-<img src="./assets/landing-screenshot .png" alt="landing-screenshot" width="90%" />
+<img src="./assets/landing-screenshot .png" alt="landing-screenshot" />
 
 </div>
 
-PFT is an application that helps you manage your money more effectively, featuring a minimalist, easy-to-use interface.  
-Organize your expenses and income to maintain good financial health.
-
----
+<p>PFT is an application that helps you manage your money more effectively, featuring a minimalist, easy-to-use interface.  
+Organize your expenses and income to maintain good financial health.</p>
 
 ## Installation & Setup
 
@@ -46,8 +44,6 @@ Organize your expenses and income to maintain good financial health.
    ```bash
    pnpm dev
    ```
-
----
 
 ## Contributing
 
