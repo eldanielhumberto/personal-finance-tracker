@@ -1,3 +1,5 @@
+'use client';
+
 import { Field, FieldLabel } from "@/components/ui/field";
 import GoogleIcon from "@/components/ui/google-icon";
 import { Button } from "@/components/ui/button";
@@ -5,8 +7,11 @@ import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/ui/logo";
 
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
 
 export default function page() {
+  const supabase = createClient();
+
   return (
     <main className="flex min-h-[calc(100svh-45px)] flex-col items-center justify-center gap-8 px-4 py-12">
       <Link className="" href="/">
@@ -28,6 +33,12 @@ export default function page() {
             type="button"
             variant="outline"
             className="h-9"
+            onClick={() => supabase.auth.signInWithOAuth({
+              provider: 'google',
+              options: {
+                redirectTo: 'http://localhost:3000/auth/callback'
+              }
+            })}
           >
             {/* {googlePending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <GoogleIcon />} */}
             <GoogleIcon /> Continue with Google
