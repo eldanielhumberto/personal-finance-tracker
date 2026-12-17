@@ -1,8 +1,9 @@
-import Navbar from "./_components/Navbar";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import { DashboardMockup } from "./_components/DashboardMock";
-import { Logo } from "./_components/Logo";
+import { Button } from "@/components/ui/button";
+import { Logo } from "../components/ui/logo";
+import Navbar from "./_components/Navbar";
+
+import { ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
@@ -38,7 +39,7 @@ export default function Home() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row">
           <Logo className="text-foreground" />
-          <p>{'© 2026 Ledgerly. Built for people who read their statements.'}</p>
+          <p>{'© 2026 PFT. Built for people who read their statements.'}</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-foreground">Privacy</a>
             <a href="#" className="hover:text-foreground">Terms</a>
