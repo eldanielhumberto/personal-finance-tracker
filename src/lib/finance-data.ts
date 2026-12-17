@@ -1,4 +1,3 @@
-
 export type TransactionType = 'income' | 'expense'
 
 export const CATEGORIES = [
@@ -46,7 +45,9 @@ export const CASHFLOW = [
   { month: 'Dec', income: 8450, expenses: 5186 },
 ]
 
-export const BUDGETS: { category: Category; limit: number }[] = [
+export type Budget = { category: Category; limit: number }
+
+export const BUDGETS: Budget[] = [
   { category: 'Housing', limit: 2200 },
   { category: 'Groceries', limit: 650 },
   { category: 'Dining', limit: 300 },
@@ -68,10 +69,9 @@ export const SAMPLE_TRANSACTIONS: Transaction[] = [
   { id: 't11', description: 'Spotify + Netflix', category: 'Entertainment', type: 'expense', amount: 189.0, date: '2026-12-02' },
 ]
 
-// TODO: This should change with current position
-const currency = new Intl.NumberFormat('es-MX', {
+const currency = new Intl.NumberFormat('en-US', {
   style: 'currency',
-  currency: 'MXN',
+  currency: 'USD',
   minimumFractionDigits: 2,
 })
 
@@ -85,3 +85,4 @@ export function formatDate(iso: string) {
     day: 'numeric',
   })
 }
+

@@ -21,7 +21,7 @@ export default function Sidebar() {
   const router = useRouter();
 
   return (
-    <aside className="sticky top-11.25 hidden w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex">
+    <aside className="fixed left-0 top-0 min-h-screen hidden w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex">
       <div className="flex h-14 items-center border-b border-sidebar-border px-4">
         <Logo />
       </div>

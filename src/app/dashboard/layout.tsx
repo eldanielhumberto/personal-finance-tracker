@@ -10,7 +10,7 @@ export default function layout({ children }: PropsWithChildren) {
   return (
     <div className="flex min-h-screen">
       <Sidebar />
-      <main className="w-full">
+      <main className="w-full md:ml-56">
         <Header />
         {children}
       </main>
