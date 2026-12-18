@@ -5,9 +5,16 @@ create table transactions (
     user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
     type public.transaction_type not null,
     amount real not null,
-    category uuid not null unique references public.categories(id) on delete cascade,
+    custom_category_id uuid references public.categories(id) on delete restrict,
+    global_category_id uuid references public.global_categories(id) on delete restrict,
     description text not null,
-    created_at date
+    created_at date,
+
+    constraint transactions_single_category_check check (
+      (global_category_id is not null and custom_category_id is null)
+      or
+      (global_category_id is null and custom_category_id is not null)
+    )
 );
 
 alter table public.transactions enable row level security;
