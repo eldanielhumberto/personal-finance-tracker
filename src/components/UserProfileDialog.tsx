@@ -13,10 +13,10 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { useUser } from "@/hooks/useUser"
+import { signOut } from "@/actions/sign-out"
 
 export function UserProfileDialog() {
   const { user, loading } = useUser();
-  // Genera las iniciales en caso de que no haya imagen de perfil
   const initials = user?.user_metadata.full_name
     .split(" ")
     .map((n: string) => n[0])
@@ -26,7 +26,6 @@ export function UserProfileDialog() {
 
   return (
     <Dialog>
-      {/* Elemento que abre el diálogo */}
       <DialogTrigger render={<Button variant="ghost" className="text-left w-full hover:opacity-90 hover:bg-gray-100 hover:cursor-pointer p-4 py-8" />}>
         <Avatar className="size-7">
           {user?.user_metadata.avatar_url ? <AvatarImage src={user.user_metadata.avatar_url} /> :
@@ -39,7 +38,6 @@ export function UserProfileDialog() {
         </div>
       </DialogTrigger>
 
-      {/* Contenido del modal */}
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-100">
         {loading || user === null ? 'Loading' : (
           <>
@@ -50,7 +48,6 @@ export function UserProfileDialog() {
               </DialogDescription>
             </DialogHeader>
 
-            {/* Cuerpo: Datos del usuario */}
             <div className="flex flex-col items-center gap-4 py-4">
               <Avatar className="h-20 w-20">
                 <AvatarImage src={user.user_metadata.avatar_url} alt={user.user_metadata.full_name} />
@@ -125,11 +122,11 @@ export function UserProfileDialog() {
               </section>
             </div>
 
-            {/* Pie del modal: Acción de cerrar sesión */}
             <DialogFooter className="sm:justify-end">
               <Button
                 variant="destructive"
                 className="w-full gap-2 sm:w-auto"
+                onClick={() => signOut()}
               >
                 <LogOut className="h-4 w-4" />
                 Cerrar sesión
