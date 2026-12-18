@@ -1,19 +1,3 @@
-begin;
-
-set local role authenticated;
-
-select set_config(
-  'request.jwt.claims',
-  '{"sub":"dbe14dcc-803e-4c77-b341-33fac9548932","role":"authenticated"}',
-  true
-);
-
-select auth.uid();
-select * from public.effective_categories;
-
-rollback;
-
-
 create or replace view public.effective_categories
 with (security_invoker = true) as
 select
@@ -23,7 +7,7 @@ select
   'global'::text as source
 from public.global_categories g
 left join public.categories c
-  on c.global_category_id = g.text
+  on c.global_category_id = g.id
  and c.user_id = auth.uid()
 
 union all

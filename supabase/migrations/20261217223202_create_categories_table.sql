@@ -1,5 +1,6 @@
 create table global_categories (    
-  text VARCHAR(60) PRIMARY KEY
+  id uuid primary key default uuid_generate_v4(),
+  text VARCHAR(60) not null 
 );
 
 alter table public.global_categories enable row level security;
@@ -13,7 +14,7 @@ create policy "Read global categories"
 
 create table categories (
   id uuid primary key default uuid_generate_v4(),
-  global_category_id varchar(60) references public.global_categories(text),
+  global_category_id uuid references public.global_categories(id),
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   text varchar(60) not null
 );
