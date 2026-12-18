@@ -1,11 +1,10 @@
 'use client';
 
 import { ArrowLeftRight, LayoutGrid, PieChart, Tags } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { usePathname, useRouter } from "next/navigation";
 import { Logo } from "@/components/ui/logo"
 import { cn } from '@/lib/utils';
-import { useUser } from "@/hooks/useUser";
+import { UserProfileDialog } from "@/components/UserProfileDialog";
 
 
 export type Section = 'overview' | 'transactions' | 'budgets' | 'categories'
@@ -19,7 +18,6 @@ export const NAV: { id: Section; label: string; icon: typeof LayoutGrid }[] = [
 
 export default function Sidebar() {
   const pathname = usePathname().split("/").at(-1);
-  const { user, loading } = useUser();
   const router = useRouter();
 
   return (
@@ -49,22 +47,8 @@ export default function Sidebar() {
           )
         })}
       </nav>
-      <div className="flex items-center gap-2.5 border-t border-sidebar-border p-3">
-        {loading ? "Loading..." :
-          (
-            <>
-              <Avatar className="size-7">
-                {user?.user_metadata.avatar_url ? <AvatarImage src={user.user_metadata.avatar_url} /> :
-                  <AvatarFallback className="text-xs">{user?.user_metadata.full_name.at()}</AvatarFallback>
-                }
-              </Avatar>
-              <div className="flex min-w-0 flex-col">
-                <span className="truncate text-sm font-medium">{user?.user_metadata.full_name}</span>
-                <span className="truncate text-xs text-muted-foreground">{user?.email}</span>
-              </div>
-            </>
-
-          )}
+      <div className="flex items-center border-t border-sidebar-border">
+        <UserProfileDialog />
       </div>
     </aside>
   )
