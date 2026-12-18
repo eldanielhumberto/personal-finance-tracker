@@ -2,10 +2,10 @@ create type transaction_type as enum ('amount', 'expense');
 
 create table transactions (
     id uuid primary key default uuid_generate_v4(),
-    user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+    user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
     type public.transaction_type not null,
     amount real not null,
-    category varchar(60) not null unique references public.categories(text) on delete cascade,
+    category uuid not null unique references public.categories(id) on delete cascade,
     description text not null,
     created_at date
 );
