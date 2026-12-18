@@ -1,6 +1,6 @@
 "use client"
 
-import { LogOut, Mail } from "lucide-react"
+import { LogOut, Mail, Pencil, Plus, Trash2 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -40,7 +40,7 @@ export function UserProfileDialog() {
       </DialogTrigger>
 
       {/* Contenido del modal */}
-      <DialogContent className="sm:max-w-100">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-100">
         {loading || user === null ? 'Loading' : (
           <>
             <DialogHeader>
@@ -64,6 +64,65 @@ export function UserProfileDialog() {
                   <span>{user.email}</span>
                 </div>
               </div>
+            </div>
+
+            <div className="space-y-6">
+              <section className="space-y-3">
+                <div>
+                  <h3 className="text-sm font-semibold">Edit monthly budget</h3>
+                  <p className="text-xs text-muted-foreground">Set your total spending limit for each month.</p>
+                </div>
+                <div className="flex gap-2">
+                  <label htmlFor="monthly-budget" className="sr-only">Monthly budget amount</label>
+                  <div className="flex flex-1 items-center rounded-md border border-input px-3">
+                    <span className="text-sm text-muted-foreground">$</span>
+                    <input
+                      id="monthly-budget"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      defaultValue="3600"
+                      className="h-9 w-full bg-transparent px-2 text-sm outline-none"
+                    />
+                  </div>
+                  <Button type="button" size="sm">Save</Button>
+                </div>
+              </section>
+
+              <section className="space-y-3">
+                <div>
+                  <h3 className="text-sm font-semibold">Manage categories</h3>
+                  <p className="text-xs text-muted-foreground">Add, edit, or remove your spending categories.</p>
+                </div>
+                <ul className="divide-y rounded-md border">
+                  {["Housing", "Groceries", "Dining", "Transport"].map((category) => (
+                    <li key={category} className="flex items-center justify-between gap-3 px-3 py-2">
+                      <span className="text-sm">{category}</span>
+                      <div className="flex gap-1">
+                        <Button type="button" variant="ghost" size="icon" aria-label={`Edit ${category}`}>
+                          <Pencil className="size-4" />
+                        </Button>
+                        <Button type="button" variant="ghost" size="icon" aria-label={`Delete ${category}`}>
+                          <Trash2 className="size-4" />
+                        </Button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex gap-2">
+                  <label htmlFor="new-category" className="sr-only">New category name</label>
+                  <input
+                    id="new-category"
+                    type="text"
+                    placeholder="New category name"
+                    className="h-9 min-w-0 flex-1 rounded-md border border-input bg-transparent px-3 text-sm outline-none"
+                  />
+                  <Button type="button" variant="outline" size="sm">
+                    <Plus className="size-4" />
+                    Add
+                  </Button>
+                </div>
+              </section>
             </div>
 
             {/* Pie del modal: Acción de cerrar sesión */}
